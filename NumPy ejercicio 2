@@ -1,0 +1,16 @@
+glucosa = np.array([
+ [ 95, 102, 99], 
+ [140, 155, 148], 
+ [ 88, 91, 85], 
+ [110, 118, 125], 
+ ]) 
+#a) Promedio de glucosa por paciente 
+promedio_paciente = np.mean(glucosa, axis=1) 
+print("promedio por paciente:", promedio_paciente) #b) Promedio por dia: ¿que dia fue el mas alto? 
+promedio_dia = np.mean(glucosa, axis=0) 
+dia_mas_alto = np.argmax(promedio_dia) 
+print("promedio por dia:", promedio_dia) 
+print("el dia con el promedio mas alto:", dia_mas_alto) #c) ¿Que paciente y que dia tuvieron el valor maximo? max_val = np.max(glucosa) 
+paciente_idx, dia_idx = np.unravel_index(np.argmax(glucosa), glucosa.shape) 
+print("valor maximo:", max_val) 
+print("paciente (fila):", paciente_idx, "dia (columna):", dia_idx) 
